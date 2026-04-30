@@ -94,6 +94,21 @@ const fitMapToBounds = (map: L.Map, b: Bounds, padding = 60) => {
   );
 };
 
+// Centered zoom for history-item clicks: keep the item visibly small
+// (generous breathing room) and offset to avoid the right-side studio panel.
+const PANEL_WIDTH_PX = 22 * 16 + 24; // 22rem + 24px gap
+const focusOnSelection = (map: L.Map, b: Bounds) => {
+  map.fitBounds(
+    L.latLngBounds(L.latLng(b.south, b.west), L.latLng(b.north, b.east)),
+    {
+      paddingTopLeft: [140, 140],
+      paddingBottomRight: [PANEL_WIDTH_PX + 60, 140],
+      maxZoom: 17,
+      animate: true,
+    },
+  );
+};
+
 export default function App() {
   const [acked, setAcked] = useState(hasAcknowledged());
   const [lang, setLangState] = useState<Lang>(getLang());
@@ -641,7 +656,7 @@ export default function App() {
                     src={h.resultUrl}
                     alt=""
                     className="w-12 h-12 object-cover rounded shrink-0 cursor-pointer border border-[color:var(--border)]"
-                    onClick={() => map && fitMapToBounds(map, h.bounds, 80)}
+                    onClick={() => map && focusOnSelection(map, h.bounds)}
                   />
                   <div className="flex-1 min-w-0">
                     <div className="truncate text-[color:var(--text)]">{h.prompt}</div>
