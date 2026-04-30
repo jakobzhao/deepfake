@@ -4,6 +4,7 @@ import type { Lang } from "../lib/i18n";
 
 interface Props {
   lang: Lang;
+  onLangChange: (next: Lang) => void;
   onAcknowledge: () => void;
 }
 
@@ -51,7 +52,7 @@ const COPY = {
 const CITATION =
   "Zhao, B., Zhang, S., Xu, C., Sun, Y., & Deng, C. (2021). Deep fake geography? When geospatial data encounter artificial intelligence. Cartography and Geographic Information Science, 48(4), 338–352. https://doi.org/10.1080/15230406.2021.1910075";
 
-export function WelcomeModal({ lang, onAcknowledge }: Props) {
+export function WelcomeModal({ lang, onLangChange, onAcknowledge }: Props) {
   const [checked, setChecked] = useState(false);
   const c = COPY[lang];
 
@@ -65,11 +66,35 @@ export function WelcomeModal({ lang, onAcknowledge }: Props) {
               alt=""
               className="h-12 w-12 shrink-0"
             />
-            <div>
+            <div className="flex-1 min-w-0">
               <h1 className="text-2xl font-semibold text-[color:var(--text)] tracking-tight leading-tight">
                 {c.title}
               </h1>
               <p className="text-xs text-[color:var(--text-mute)] mt-0.5">{c.sub}</p>
+            </div>
+            <div className="flex text-[11px] rounded border border-[color:var(--border)] overflow-hidden shrink-0">
+              <button
+                type="button"
+                onClick={() => onLangChange("en")}
+                className={`px-2 py-0.5 ${
+                  lang === "en"
+                    ? "bg-[color:var(--text)] text-[color:var(--bg)]"
+                    : "text-[color:var(--text-mute)] hover:bg-white/5"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => onLangChange("zh")}
+                className={`px-2 py-0.5 border-l border-[color:var(--border)] ${
+                  lang === "zh"
+                    ? "bg-[color:var(--text)] text-[color:var(--bg)]"
+                    : "text-[color:var(--text-mute)] hover:bg-white/5"
+                }`}
+              >
+                中
+              </button>
             </div>
           </div>
 

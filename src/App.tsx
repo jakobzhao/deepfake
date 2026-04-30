@@ -362,7 +362,13 @@ export default function App() {
 
   return (
     <div className="relative w-full h-full text-[color:var(--text)]">
-      {!acked && <WelcomeModal lang={lang} onAcknowledge={() => setAcked(true)} />}
+      {!acked && (
+        <WelcomeModal
+          lang={lang}
+          onLangChange={switchLang}
+          onAcknowledge={() => setAcked(true)}
+        />
+      )}
       {/* Defer mounting the map until the user has acknowledged. This avoids
           initializing MapLibre while a full-screen modal occludes the
           container, which on some browsers leaves it in a blank state until a
