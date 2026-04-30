@@ -75,6 +75,7 @@ interface Strings_ {
   exportBundle: string;
   exportBundleHelp: string;
   exportBundleEmpty: string;
+  dontShowAgain: string;
 }
 
 const STRINGS: Record<Lang, Strings_> = {
@@ -137,6 +138,7 @@ const STRINGS: Record<Lang, Strings_> = {
     exportBundleHelp:
       "Downloads a manifest.json with all your saved examples. Drop it into public/examples/ in the repo and redeploy — every visitor will then see them as built-in demos.",
     exportBundleEmpty: "No saved examples yet — Save one first.",
+    dontShowAgain: "Don't show this welcome again on future visits",
   },
   zh: {
     brand: "深度伪造地理",
@@ -197,6 +199,7 @@ const STRINGS: Record<Lang, Strings_> = {
     exportBundleHelp:
       "下载包含所有本地保存样本的 manifest.json。把它放到仓库的 public/examples/ 下重新部署，所有访问者都能看到这些预设样本。",
     exportBundleEmpty: "还没有任何保存的样本——先 Save 一个。",
+    dontShowAgain: "下次访问不再显示此欢迎页",
   },
 };
 

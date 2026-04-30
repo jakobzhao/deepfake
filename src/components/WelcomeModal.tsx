@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { setAcknowledged } from "../lib/acknowledgement";
-import type { Lang } from "../lib/i18n";
+import { t, type Lang } from "../lib/i18n";
 
 interface Props {
   lang: Lang;
@@ -54,7 +54,9 @@ const CITATION =
 
 export function WelcomeModal({ lang, onLangChange, onAcknowledge }: Props) {
   const [checked, setChecked] = useState(false);
+  const [dontShow, setDontShow] = useState(false);
   const c = COPY[lang];
+  const s = t(lang);
 
   return (
     <div className="fixed inset-0 z-[2000] bg-black/85 flex items-center justify-center p-4">
@@ -144,14 +146,31 @@ export function WelcomeModal({ lang, onLangChange, onAcknowledge }: Props) {
             <span>{c.consent}</span>
           </label>
 
+          <label
+            htmlFor="dfg-dont-show"
+            className="flex items-start gap-2 mt-3 cursor-pointer text-xs text-[color:var(--text-mute)]"
+          >
+            <input
+              id="dfg-dont-show"
+              name="dont-show-again"
+              type="checkbox"
+              checked={dontShow}
+              onChange={(e) => setDontShow(e.target.checked)}
+              className="mt-1 accent-[color:var(--accent)]"
+            />
+            <span>{s.dontShowAgain}</span>
+          </label>
+
           <button
             type="button"
             disabled={!checked}
             onClick={() => {
-              try {
-                setAcknowledged();
-              } catch {
-                /* ignore */
+              if (dontShow) {
+                try {
+                  setAcknowledged();
+                } catch {
+                  /* ignore */
+                }
               }
               onAcknowledge();
             }}
