@@ -98,15 +98,22 @@ const fitMapToBounds = (map: L.Map, b: Bounds, padding = 60) => {
 // (generous breathing room) and offset to avoid the right-side studio panel.
 const PANEL_WIDTH_PX = 22 * 16 + 24; // 22rem + 24px gap
 const focusOnSelection = (map: L.Map, b: Bounds) => {
-  map.fitBounds(
-    L.latLngBounds(L.latLng(b.south, b.west), L.latLng(b.north, b.east)),
-    {
-      paddingTopLeft: [140, 140],
-      paddingBottomRight: [PANEL_WIDTH_PX + 60, 140],
-      maxZoom: 17,
-      animate: true,
-    },
+  const bounds = L.latLngBounds(L.latLng(b.south, b.west), L.latLng(b.north, b.east));
+  // Pick the zoom fitBounds would normally settle on with our usual padding,
+  // then back off 3 levels so the user lands with much more surrounding
+  // context — easier to recognize where the edit is.
+  const horizPad = (140 + PANEL_WIDTH_PX + 60) / 2;
+  const vertPad = 140;
+  const tightZoom = map.getBoundsZoom(bounds, false, L.point(horizPad, vertPad));
+  const targetZoom = Math.max(1, Math.min(17, tightZoom) - 3);
+  // Shift the map center east by half the panel width so the selection sits
+  // in the visible (non-panel) portion of the map rather than under the panel.
+  const centerPx = map.project(bounds.getCenter(), targetZoom);
+  const offsetCenter = map.unproject(
+    centerPx.add(L.point(PANEL_WIDTH_PX / 2, 0)),
+    targetZoom,
   );
+  map.setView(offsetCenter, targetZoom, { animate: true });
 };
 
 export default function App() {
