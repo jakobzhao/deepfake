@@ -109,7 +109,8 @@ const STRINGS: Record<Lang, Strings_> = {
     settings: "Settings",
     cite: "How to cite",
     apiKey: "OpenAI API key",
-    apiKeyHelp: "Stored in your browser only (localStorage). Sent directly to api.openai.com.",
+    apiKeyHelp:
+      "We never save your key on any backend or server. It stays only in your own browser (localStorage) and is sent directly from this page to api.openai.com.",
     apiKeyPh: "sk-…",
     apiKeyPhSet: "•••• key already set — replace to change",
     model: "Model",
@@ -168,7 +169,8 @@ const STRINGS: Record<Lang, Strings_> = {
     settings: "设置",
     cite: "引用方式",
     apiKey: "OpenAI API Key",
-    apiKeyHelp: "仅保存在你的浏览器，直接发送到 api.openai.com，不经任何中间服务器。",
+    apiKeyHelp:
+      "我们不会在任何后台或服务器上保存你的 key。它只存在于你自己的浏览器（localStorage），并由本页面直接发送到 api.openai.com，不经任何中间服务器。",
     apiKeyPh: "sk-…",
     apiKeyPhSet: "•••• 已设置，输入新值可替换",
     model: "模型",
